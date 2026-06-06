@@ -1,0 +1,1681 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOC2MD — 免费文档转 Markdown 在线工具 | Microsoft MarkItDown 驱动</title>
+    <meta name="description" content="免费在线文档转 Markdown 工具，基于 Microsoft MarkItDown 引擎。支持 PDF、Word、Excel、PPT 等多种格式，精准提取文本、表格，保留文档结构。无需注册，即传即转。">
+    <meta name="keywords" content="文档转Markdown, PDF转MD, DOCX转MD, 在线转换, MarkItDown, 免费工具, 文档转换">
+    <meta name="author" content="DOC2MD">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://doc2md.hmilyld.com/">
+
+    <!-- SVG Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='2' width='18' height='28' rx='2' fill='%23f5f5f5' stroke='%23171717' stroke-width='1.5'/%3E%3Cpath d='M8 10h10M8 14h10M8 18h7' stroke='%23171717' stroke-width='1.5' stroke-linecap='round'/%3E%3Cpath d='M22 14l6-4v16l-6-4' fill='%230070f3' stroke='%230070f3' stroke-width='1' stroke-linejoin='round'/%3E%3C/svg%3E">
+
+    <!-- hreflang for SEO -->
+    <link rel="alternate" hreflang="zh" href="https://doc2md.hmilyld.com/?lang=zh">
+    <link rel="alternate" hreflang="en" href="https://doc2md.hmilyld.com/?lang=en">
+    <link rel="alternate" hreflang="ja" href="https://doc2md.hmilyld.com/?lang=ja">
+    <link rel="alternate" hreflang="ko" href="https://doc2md.hmilyld.com/?lang=ko">
+    <link rel="alternate" hreflang="ru" href="https://doc2md.hmilyld.com/?lang=ru">
+    <link rel="alternate" hreflang="x-default" href="https://doc2md.hmilyld.com/">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="DOC2MD — 免费文档转 Markdown 在线工具">
+    <meta property="og:description" content="基于 Microsoft MarkItDown 引擎，支持 PDF、Word、Excel、PPT 等多种格式，精准提取文档内容并转换为干净的 Markdown 格式。">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://doc2md.hmilyld.com/">
+    <meta property="og:image" content="https://doc2md.hmilyld.com/og-image.png">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="DOC2MD — 免费文档转 Markdown 在线工具">
+    <meta name="twitter:description" content="基于 Microsoft MarkItDown 引擎，支持 PDF、Word、Excel、PPT 等多种格式，精准提取文档内容并转换为干净的 Markdown 格式。">
+
+    <!-- JSON-LD Structured Data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "DOC2MD",
+        "url": "https://doc2md.hmilyld.com",
+        "description": "免费在线文档转 Markdown 工具，基于 Microsoft MarkItDown 引擎",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Web Browser",
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+        },
+        "featureList": [
+            "PDF、Word、Excel、PPT 转 Markdown",
+            "保留文档结构和表格",
+            "支持拖拽上传",
+            "无需注册",
+            "文件不存储在服务器"
+        ]
+    }
+    </script>
+
+    <!-- Fonts: Geist (Vercel's type system) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <style>
+        /* ===== CSS Custom Properties (Vercel Design System) ===== */
+        :root {
+            --geist-black: #171717;
+            --geist-white: #ffffff;
+            --geist-gray-50: #fafafa;
+            --geist-gray-100: #ebebeb;
+            --geist-gray-400: #808080;
+            --geist-gray-500: #666666;
+            --geist-gray-600: #4d4d4d;
+            --geist-blue: #0070f3;
+            --geist-focus: hsla(212, 100%, 48%, 1);
+            --shadow-border: rgba(0, 0, 0, 0.08) 0px 0px 0px 1px;
+            --shadow-subtle: rgba(0, 0, 0, 0.04) 0px 2px 2px;
+            --shadow-card: rgba(0,0,0,0.08) 0px 0px 0px 1px, rgba(0,0,0,0.04) 0px 2px 2px;
+            --shadow-card-full: rgba(0,0,0,0.08) 0px 0px 0px 1px, rgba(0,0,0,0.04) 0px 2px 2px, rgba(0,0,0,0.04) 0px 8px 8px -8px, #fafafa 0px 0px 0px 1px;
+            --radius-sm: 6px;
+            --radius-md: 8px;
+            --radius-lg: 12px;
+            --radius-pill: 9999px;
+        }
+
+        /* ===== Reset & Base ===== */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        html {
+            font-family: 'Geist', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+            color: var(--geist-black);
+            background: var(--geist-white);
+            font-feature-settings: "liga";
+            -webkit-font-smoothing: antialiased;
+            scroll-behavior: smooth;
+        }
+
+        body { line-height: 1.5; }
+
+        /* ===== Typography ===== */
+        h1 {
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-weight: 600;
+            letter-spacing: -0.06em;
+            line-height: 1.1;
+        }
+        h2 {
+            font-size: clamp(1.25rem, 3vw, 1.5rem);
+            font-weight: 600;
+            letter-spacing: -0.04em;
+            line-height: 1.3;
+        }
+        h3 {
+            font-size: 1.125rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+        }
+        p { color: var(--geist-gray-600); }
+
+        /* ===== Layout ===== */
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ===== Navigation ===== */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(255,255,255,0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--geist-gray-100);
+        }
+        .nav-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 64px;
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        .nav-logo {
+            font-size: 1.25rem;
+            font-weight: 600;
+            letter-spacing: -0.05em;
+            color: var(--geist-black);
+            text-decoration: none;
+        }
+        .nav-logo span { color: var(--geist-gray-400); font-weight: 400; }
+        .nav-links { display: flex; gap: 32px; align-items: center; }
+        .nav-links a {
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--geist-gray-600);
+            text-decoration: none;
+            transition: color 0.15s;
+        }
+        .nav-links a:hover { color: var(--geist-black); }
+
+        /* ===== Hamburger Menu ===== */
+        .nav-hamburger {
+            display: none;
+            background: none;
+            border: none;
+            padding: 8px;
+            cursor: pointer;
+            color: var(--geist-black);
+        }
+
+        /* ===== Language Switcher ===== */
+        .lang-switcher {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+        }
+        .lang-switcher > button {
+            background: none;
+            border: 1px solid var(--geist-gray-100);
+            border-radius: var(--radius-sm);
+            padding: 4px 10px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: var(--geist-gray-600);
+            cursor: pointer;
+            font-family: inherit;
+            transition: all 0.15s;
+        }
+        .lang-switcher > button:hover {
+            border-color: var(--geist-gray-400);
+            color: var(--geist-black);
+        }
+        .lang-dropdown {
+            display: none;
+            position: absolute;
+            top: 100%;
+            right: 0;
+            margin-top: 4px;
+            background: var(--geist-white);
+            box-shadow: var(--shadow-card-full);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            z-index: 200;
+            min-width: 120px;
+        }
+        .lang-dropdown.visible { display: block; }
+        .lang-dropdown button {
+            display: block;
+            width: 100%;
+            padding: 8px 14px;
+            text-align: left;
+            background: none;
+            border: none;
+            font-size: 0.8125rem;
+            font-weight: 500;
+            color: var(--geist-gray-600);
+            cursor: pointer;
+            font-family: inherit;
+            transition: background 0.1s;
+        }
+        .lang-dropdown button:hover {
+            background: var(--geist-gray-50);
+            color: var(--geist-black);
+        }
+        .lang-dropdown button.active {
+            color: var(--geist-black);
+            font-weight: 600;
+        }
+
+        /* ===== Hero ===== */
+        .hero {
+            text-align: center;
+            padding: 80px 0 48px;
+        }
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 12px;
+            background: var(--geist-gray-50);
+            box-shadow: var(--shadow-border);
+            border-radius: var(--radius-pill);
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: var(--geist-gray-600);
+            margin-bottom: 24px;
+        }
+        .hero-badge .dot {
+            width: 6px; height: 6px;
+            border-radius: 50%;
+            background: #22c55e;
+        }
+        .hero h1 { margin-bottom: 16px; }
+        .hero p {
+            font-size: 1.125rem;
+            max-width: 560px;
+            margin: 0 auto 40px;
+            line-height: 1.7;
+        }
+
+        /* ===== Upload Zone ===== */
+        .upload-zone {
+            position: relative;
+            border: 2px dashed var(--geist-gray-100);
+            border-radius: var(--radius-lg);
+            padding: 56px 32px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: var(--geist-gray-50);
+        }
+        .upload-zone:hover,
+        .upload-zone.dragover {
+            border-color: var(--geist-black);
+            background: var(--geist-white);
+            box-shadow: var(--shadow-card);
+        }
+        .upload-zone.dragover {
+            transform: scale(1.01);
+        }
+        .upload-icon {
+            width: 48px; height: 48px;
+            margin: 0 auto 16px;
+            color: var(--geist-gray-400);
+        }
+        .upload-zone h3 {
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        .upload-zone p {
+            font-size: 0.875rem;
+            color: var(--geist-gray-400);
+        }
+        .upload-zone input[type="file"] {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        /* ===== File Info ===== */
+        .file-info {
+            display: none;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            background: var(--geist-gray-50);
+            box-shadow: var(--shadow-border);
+            border-radius: var(--radius-md);
+            margin-top: 16px;
+            font-size: 0.875rem;
+        }
+        .file-info.visible { display: flex; }
+        .file-info .name {
+            flex: 1;
+            font-weight: 500;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        .file-info .size { color: var(--geist-gray-400); }
+        .file-info .remove {
+            background: none;
+            border: none;
+            color: var(--geist-gray-400);
+            cursor: pointer;
+            padding: 4px;
+            font-size: 1rem;
+            line-height: 1;
+        }
+        .file-info .remove:hover { color: var(--geist-black); }
+
+        /* ===== Buttons ===== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            border-radius: var(--radius-sm);
+            font-size: 0.875rem;
+            font-weight: 500;
+            font-family: inherit;
+            cursor: pointer;
+            transition: all 0.15s;
+            border: none;
+            text-decoration: none;
+        }
+        .btn-primary {
+            background: var(--geist-black);
+            color: var(--geist-white);
+        }
+        .btn-primary:hover { background: #333; }
+        .btn-primary:disabled {
+            background: var(--geist-gray-100);
+            color: var(--geist-gray-400);
+            cursor: not-allowed;
+        }
+        .btn-secondary {
+            background: var(--geist-white);
+            color: var(--geist-black);
+            box-shadow: var(--shadow-border);
+        }
+        .btn-secondary:hover { background: var(--geist-gray-50); }
+        .btn-group {
+            display: flex;
+            gap: 8px;
+            margin-top: 24px;
+            margin-bottom: 24px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* ===== Progress ===== */
+        .progress-bar {
+            display: none;
+            height: 3px;
+            background: var(--geist-gray-100);
+            border-radius: 2px;
+            margin-top: 16px;
+            overflow: hidden;
+        }
+        .progress-bar.visible { display: block; }
+        .progress-bar .fill {
+            height: 100%;
+            background: var(--geist-black);
+            border-radius: 2px;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+        .progress-bar.indeterminate .fill {
+            width: 30%;
+            animation: indeterminate 1.5s ease infinite;
+        }
+        @keyframes indeterminate {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(400%); }
+        }
+
+        /* ===== Result ===== */
+        .result-section {
+            display: none;
+            margin-top: 32px;
+        }
+        .result-section.visible {
+            display: block;
+            border-top: 1px solid var(--geist-gray-100);
+            padding-top: 32px;
+        }
+        .result-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .result-header h2 { font-size: 1rem; }
+        .result-meta {
+            font-size: 0.75rem;
+            color: var(--geist-gray-400);
+            font-family: 'Geist Mono', monospace;
+        }
+        .result-tabs {
+            display: flex;
+            gap: 2px;
+            padding: 3px;
+            background: var(--geist-gray-50);
+            box-shadow: var(--shadow-border);
+            border-radius: var(--radius-sm);
+            margin-bottom: 12px;
+            width: fit-content;
+        }
+        .result-tab {
+            padding: 6px 14px;
+            border-radius: var(--radius-sm);
+            font-size: 0.8125rem;
+            font-weight: 500;
+            cursor: pointer;
+            border: none;
+            background: transparent;
+            color: var(--geist-gray-500);
+            font-family: inherit;
+            transition: all 0.15s;
+        }
+        .result-tab.active {
+            background: var(--geist-white);
+            color: var(--geist-black);
+            box-shadow: var(--shadow-border);
+        }
+        .result-content {
+            background: var(--geist-gray-50);
+            box-shadow: var(--shadow-border);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+        }
+        .result-content pre {
+            padding: 24px;
+            overflow-x: auto;
+            font-family: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.8125rem;
+            line-height: 1.7;
+            color: var(--geist-black);
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            max-height: 500px;
+            overflow-y: auto;
+            margin: 0;
+        }
+        .result-content .preview-html {
+            padding: 24px;
+            display: none;
+            max-height: 500px;
+            overflow-y: auto;
+        }
+        .result-content .preview-html.visible { display: block; }
+        .result-content .preview-html h1,
+        .result-content .preview-html h2,
+        .result-content .preview-html h3,
+        .result-content .preview-html h4 {
+            margin: 16px 0 8px;
+            color: var(--geist-black);
+        }
+        .result-content .preview-html p { margin: 8px 0; }
+        .result-content .preview-html code {
+            background: var(--geist-gray-100);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Geist Mono', monospace;
+            font-size: 0.875em;
+        }
+        .result-content .preview-html pre code {
+            display: block;
+            padding: 16px;
+            background: var(--geist-gray-50);
+            border-radius: var(--radius-sm);
+            overflow-x: auto;
+        }
+        .result-content .preview-html table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 12px 0;
+        }
+        .result-content .preview-html th,
+        .result-content .preview-html td {
+            padding: 8px 12px;
+            border: 1px solid var(--geist-gray-100);
+            text-align: left;
+        }
+        .result-content .preview-html th {
+            background: var(--geist-gray-50);
+            font-weight: 600;
+        }
+        .result-content .preview-html blockquote {
+            border-left: 3px solid var(--geist-gray-100);
+            padding-left: 16px;
+            margin: 12px 0;
+            color: var(--geist-gray-600);
+        }
+        .result-content .preview-html img {
+            max-width: 100%;
+            border-radius: var(--radius-sm);
+        }
+        .result-content .preview-html ul,
+        .result-content .preview-html ol {
+            padding-left: 24px;
+            margin: 8px 0;
+        }
+
+        /* ===== Toast ===== */
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            padding: 10px 20px;
+            background: var(--geist-black);
+            color: var(--geist-white);
+            border-radius: var(--radius-sm);
+            font-size: 0.8125rem;
+            font-weight: 500;
+            z-index: 1000;
+            transition: transform 0.3s ease;
+            pointer-events: none;
+        }
+        .toast.visible {
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* ===== Features Section ===== */
+        .features {
+            padding: 80px 0;
+            border-top: 1px solid var(--geist-gray-100);
+        }
+        .features h2 {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+        .feature-card {
+            padding: 24px;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-card);
+            background: var(--geist-white);
+        }
+        .feature-card .icon {
+            width: 32px; height: 32px;
+            margin-bottom: 12px;
+            color: var(--geist-black);
+        }
+        .feature-card h3 {
+            margin-bottom: 8px;
+            font-size: 0.9375rem;
+        }
+        .feature-card p {
+            font-size: 0.8125rem;
+            line-height: 1.6;
+        }
+
+        /* ===== How It Works ===== */
+        .how-it-works {
+            padding: 80px 0;
+            border-top: 1px solid var(--geist-gray-100);
+        }
+        .how-it-works h2 {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+            counter-reset: step;
+        }
+        .step {
+            text-align: center;
+            position: relative;
+        }
+        .step::before {
+            counter-increment: step;
+            content: counter(step);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px; height: 40px;
+            margin: 0 auto 16px;
+            background: var(--geist-black);
+            color: var(--geist-white);
+            border-radius: 50%;
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+        .step h3 { margin-bottom: 8px; }
+        .step p { font-size: 0.8125rem; }
+
+        /* ===== FAQ ===== */
+        .faq {
+            padding: 80px 0;
+            border-top: 1px solid var(--geist-gray-100);
+        }
+        .faq h2 {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+        .faq-list {
+            max-width: 640px;
+            margin: 0 auto;
+        }
+        .faq-item {
+            border-bottom: 1px solid var(--geist-gray-100);
+        }
+        .faq-question {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 0;
+            background: none;
+            border: none;
+            font-size: 0.9375rem;
+            font-weight: 500;
+            color: var(--geist-black);
+            cursor: pointer;
+            font-family: inherit;
+            text-align: left;
+        }
+        .faq-question .arrow {
+            transition: transform 0.2s;
+            color: var(--geist-gray-400);
+            flex-shrink: 0;
+        }
+        .faq-item.open .faq-question .arrow {
+            transform: rotate(180deg);
+        }
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+        .faq-item.open .faq-answer {
+            max-height: 200px;
+        }
+        .faq-answer p {
+            padding: 0 0 20px;
+            font-size: 0.875rem;
+            line-height: 1.7;
+        }
+
+        /* ===== Footer ===== */
+        footer {
+            padding: 40px 0;
+            border-top: 1px solid var(--geist-gray-100);
+            text-align: center;
+        }
+        footer p {
+            font-size: 0.8125rem;
+            color: var(--geist-gray-400);
+        }
+        footer a {
+            color: var(--geist-gray-600);
+            text-decoration: none;
+        }
+        footer a:hover { color: var(--geist-black); }
+
+        /* ===== Responsive: Tablet ===== */
+        @media (max-width: 1024px) {
+            .features-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        /* ===== Responsive: Mobile ===== */
+        @media (max-width: 768px) {
+            .hero { padding: 48px 0 32px; }
+            .features-grid, .steps { grid-template-columns: 1fr; }
+            .upload-zone { padding: 40px 20px; }
+
+            .nav-hamburger { display: flex; }
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 64px;
+                left: 0;
+                right: 0;
+                background: rgba(255,255,255,0.98);
+                backdrop-filter: blur(12px);
+                -webkit-backdrop-filter: blur(12px);
+                border-bottom: 1px solid var(--geist-gray-100);
+                padding: 16px 24px;
+                flex-direction: column;
+                gap: 16px;
+                z-index: 100;
+            }
+            .nav-links.open { display: flex; }
+        }
+
+        /* ===== Responsive: Small Phone ===== */
+        @media (max-width: 480px) {
+            .container { padding: 0 16px; }
+            .nav-inner { padding: 0 16px; }
+            .hero { padding: 32px 0 24px; }
+            .hero h1 { font-size: 1.75rem; }
+            .upload-zone { padding: 32px 16px; }
+            .btn-group { flex-direction: column; }
+            .btn-group .btn { width: 100%; justify-content: center; }
+            .result-header { flex-direction: column; align-items: flex-start; }
+            .features, .how-it-works, .faq { padding: 48px 0; }
+            .features h2, .how-it-works h2, .faq h2 { margin-bottom: 32px; }
+        }
+
+        /* ===== Focus States (Accessibility) ===== */
+        :focus-visible {
+            outline: 2px solid var(--geist-focus);
+            outline-offset: 2px;
+        }
+
+        /* ===== Reduced Motion ===== */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav>
+    <div class="nav-inner">
+        <a href="/" class="nav-logo">DOC2MD<span>.com</span></a>
+        <button class="nav-hamburger" id="navHamburger" aria-label="Menu" aria-expanded="false">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="3" y1="6" x2="21" y2="6"/>
+                <line x1="3" y1="12" x2="21" y2="12"/>
+                <line x1="3" y1="18" x2="21" y2="18"/>
+            </svg>
+        </button>
+        <div class="nav-links" id="navLinks">
+            <a href="#features" data-i18n="nav.features">功能</a>
+            <a href="#how-it-works" data-i18n="nav.how">使用方法</a>
+            <a href="#faq" data-i18n="nav.faq">常见问题</a>
+            <a href="https://github.com/microsoft/markitdown" target="_blank" rel="noopener" data-i18n="nav.markitdown">MarkItDown ↗</a>
+            <div class="lang-switcher">
+                <button id="langBtn" aria-haspopup="true" aria-expanded="false">中文</button>
+                <div class="lang-dropdown" id="langDropdown" role="menu">
+                    <button data-lang="zh" class="active" role="menuitem">中文</button>
+                    <button data-lang="en" role="menuitem">EN</button>
+                    <button data-lang="ja" role="menuitem">日本語</button>
+                    <button data-lang="ko" role="menuitem">한국어</button>
+                    <button data-lang="ru" role="menuitem">RU</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+    <div class="container">
+        <div class="hero-badge">
+            <span class="dot"></span>
+            <span data-i18n="hero.badge">基于 Microsoft MarkItDown 引擎</span>
+        </div>
+        <h1 data-i18n-html="hero.title">PDF 转 Markdown<br>简单、精准、免费</h1>
+        <p data-i18n="hero.desc">上传文档文件，即刻获得干净的 Markdown 文本。精准保留标题层级、表格结构和段落格式，支持 PDF、Word、Excel、PPT 等多种格式，无需注册，文件不留存。</p>
+
+        <!-- Upload Zone -->
+        <div class="upload-zone" id="uploadZone">
+            <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="17 8 12 3 7 8"/>
+                <line x1="12" y1="3" x2="12" y2="15"/>
+            </svg>
+            <h3 data-i18n="upload.title">拖拽文件到此处，或点击选择文件</h3>
+            <p data-i18n="upload.hint">支持 PDF、DOCX、XLSX、PPTX 等多种格式，最大 50MB</p>
+            <input type="file" id="fileInput" accept=".pdf,.docx,.xlsx,.xls,.pptx,.epub,.txt,.csv,.html,.htm,.json,.jsonl,.md,.markdown" data-i18n-aria-label="upload.aria" aria-label="选择文件">
+        </div>
+
+        <!-- File Info -->
+        <div class="file-info" id="fileInfo">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+            </svg>
+            <span class="name" id="fileName"></span>
+            <span class="size" id="fileSize"></span>
+            <button class="remove" id="removeFile" data-i18n-aria-label="upload.aria_remove" aria-label="移除文件">✕</button>
+        </div>
+
+        <!-- Convert Button -->
+        <div class="btn-group">
+            <button class="btn btn-primary" id="convertBtn" disabled>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="16 3 21 3 21 8"/>
+                    <line x1="4" y1="20" x2="21" y2="3"/>
+                    <polyline points="21 16 21 21 16 21"/>
+                    <line x1="15" y1="15" x2="21" y2="21"/>
+                    <line x1="4" y1="4" x2="9" y2="9"/>
+                </svg>
+                <span data-i18n="btn.convert">转换为 Markdown</span>
+            </button>
+        </div>
+
+        <!-- Progress -->
+        <div class="progress-bar" id="progressBar">
+            <div class="fill" id="progressFill"></div>
+        </div>
+    </div>
+</section>
+
+<!-- Result -->
+<section class="result-section" id="resultSection">
+    <div class="container">
+        <div class="result-header">
+            <h2 data-i18n="result.title">转换结果</h2>
+            <span class="result-meta" id="resultMeta"></span>
+        </div>
+        <div class="result-tabs">
+            <button class="result-tab active" data-tab="source" data-i18n="result.tab.source">Markdown 源码</button>
+            <button class="result-tab" data-tab="preview" data-i18n="result.tab.preview">预览</button>
+        </div>
+        <div class="result-content">
+            <pre id="markdownSource"></pre>
+            <div class="preview-html" id="markdownPreview"></div>
+        </div>
+        <div class="btn-group">
+            <button class="btn btn-secondary" id="copyBtn">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                </svg>
+                <span data-i18n="btn.copy">复制 Markdown</span>
+            </button>
+            <button class="btn btn-secondary" id="downloadBtn">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                    <polyline points="7 10 12 15 17 10"/>
+                    <line x1="12" y1="15" x2="12" y2="3"/>
+                </svg>
+                <span data-i18n="btn.download">下载 .md 文件</span>
+            </button>
+        </div>
+    </div>
+</section>
+
+<!-- Features -->
+<section class="features" id="features">
+    <div class="container">
+        <h2 data-i18n="features.title">为什么选择 DOC2MD</h2>
+        <div class="features-grid">
+            <article class="feature-card">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+                </svg>
+                <h3 data-i18n="features.speed.title">极速转换</h3>
+                <p data-i18n="features.speed.desc">基于 Microsoft MarkItDown 引擎，毫秒级完成转换。无需等待，上传即处理。</p>
+            </article>
+            <article class="feature-card">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                    <line x1="3" y1="9" x2="21" y2="9"/>
+                    <line x1="9" y1="21" x2="9" y2="9"/>
+                </svg>
+                <h3 data-i18n="features.structure.title">结构保留</h3>
+                <p data-i18n="features.structure.desc">精准识别标题层级、表格、列表、代码块等文档结构，输出格式规范的 Markdown。</p>
+            </article>
+            <article class="feature-card">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                </svg>
+                <h3 data-i18n="features.privacy.title">隐私安全</h3>
+                <p data-i18n="features.privacy.desc">文件在服务端内存中处理，转换完成后立即销毁。不存储、不记录任何用户数据。</p>
+            </article>
+            <article class="feature-card">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"/>
+                    <line x1="2" y1="12" x2="22" y2="12"/>
+                    <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                </svg>
+                <h3 data-i18n="features.free.title">完全免费</h3>
+                <p data-i18n="features.free.desc">无需注册账号，无使用次数限制，无水印。打开浏览器即可使用。</p>
+            </article>
+            <article class="feature-card">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
+                    <line x1="8" y1="21" x2="16" y2="21"/>
+                    <line x1="12" y1="17" x2="12" y2="21"/>
+                </svg>
+                <h3 data-i18n="features.deploy.title">开源自部署</h3>
+                <p data-i18n="features.deploy.desc">基于 Docker 一键部署，支持私有化安装。代码开源，可审计、可定制。</p>
+            </article>
+            <article class="feature-card">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="16 18 22 12 16 6"/>
+                    <polyline points="8 6 2 12 8 18"/>
+                </svg>
+                <h3 data-i18n="features.dev.title">开发者友好</h3>
+                <p data-i18n="features.dev.desc">提供 RESTful API 接口，轻松集成到你的工作流和自动化脚本中。</p>
+            </article>
+        </div>
+    </div>
+</section>
+
+<!-- How It Works -->
+<section class="how-it-works" id="how-it-works">
+    <div class="container">
+        <h2 data-i18n="how.title">三步完成转换</h2>
+        <div class="steps">
+            <div class="step">
+                <h3 data-i18n="how.step1.title">上传文件</h3>
+                <p data-i18n="how.step1.desc">拖拽文件到上传区域，或点击选择本地文件。支持多种格式，最大 50MB。</p>
+            </div>
+            <div class="step">
+                <h3 data-i18n="how.step2.title">自动转换</h3>
+                <p data-i18n="how.step2.desc">MarkItDown 引擎自动解析文档内容，识别文档结构并转换为 Markdown 格式。</p>
+            </div>
+            <div class="step">
+                <h3 data-i18n="how.step3.title">复制或下载</h3>
+                <p data-i18n="how.step3.desc">预览转换结果，一键复制 Markdown 文本，或下载为 .md 文件。</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+    <div class="container">
+        <h2 data-i18n="faq.title">常见问题</h2>
+        <div class="faq-list">
+            <article class="faq-item">
+                <button class="faq-question" aria-expanded="false">
+                    <span data-i18n="faq.q1">DOC2MD 支持哪些文件格式？</span>
+                    <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+                <div class="faq-answer">
+                    <p data-i18n="faq.a1">支持 PDF、DOCX、XLSX、XLS、PPTX、EPUB、TXT、CSV、HTML、JSON、Markdown 等多种常见文档格式。所有格式均基于 Microsoft MarkItDown 引擎转换。</p>
+                </div>
+            </article>
+            <article class="faq-item">
+                <button class="faq-question" aria-expanded="false">
+                    <span data-i18n="faq.q2">上传的文件会被保存吗？</span>
+                    <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+                <div class="faq-answer">
+                    <p data-i18n="faq.a2">不会。文件在服务器内存中处理，转换完成后立即销毁。我们不存储、不记录任何用户上传的文件或转换结果。</p>
+                </div>
+            </article>
+            <article class="faq-item">
+                <button class="faq-question" aria-expanded="false">
+                    <span data-i18n="faq.q3">为什么选择 MarkItDown 而不是其他工具？</span>
+                    <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+                <div class="faq-answer">
+                    <p data-i18n="faq.a3">MarkItDown 是微软开源的文档转换引擎，专为 LLM 和 RAG 场景优化。它能精准保留文档结构（标题、表格、列表），输出干净的 Markdown，非常适合 AI 处理和知识库构建。</p>
+                </div>
+            </article>
+            <article class="faq-item">
+                <button class="faq-question" aria-expanded="false">
+                    <span data-i18n="faq.q4">文件大小有限制吗？</span>
+                    <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+                <div class="faq-answer">
+                    <p data-i18n="faq.a4">当前单文件最大支持 50MB。对于更大的文件，建议拆分后上传，或使用 Docker 自部署版本（可调整限制）。</p>
+                </div>
+            </article>
+            <article class="faq-item">
+                <button class="faq-question" aria-expanded="false">
+                    <span data-i18n="faq.q5">如何自部署 DOC2MD？</span>
+                    <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+                <div class="faq-answer">
+                    <p data-i18n="faq.a5">DOC2MD 基于 Docker 构建，一行命令即可启动：<code>docker run -p 8000:8000 hmilyld/doc2md</code>。也支持 docker-compose 部署。详见项目 README。</p>
+                </div>
+            </article>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer>
+    <div class="container">
+        <p data-i18n-html="footer.text">
+            DOC2MD — 基于 <a href="https://github.com/microsoft/markitdown" target="_blank" rel="noopener">Microsoft MarkItDown</a> 构建
+            &nbsp;·&nbsp;
+            <a href="https://github.com/hmilyld/doc2md" target="_blank" rel="noopener">GitHub</a>
+        </p>
+    </div>
+</footer>
+
+<!-- Toast -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function() {
+    'use strict';
+
+    // ===== i18n System =====
+    const I18N = {
+        zh: {
+            'nav.features': '功能',
+            'nav.how': '使用方法',
+            'nav.faq': '常见问题',
+            'nav.markitdown': 'MarkItDown ↗',
+            'hero.badge': '基于 Microsoft MarkItDown 引擎',
+            'hero.title': '文档转 Markdown<br>简单、精准、免费',
+            'hero.desc': '上传文档文件，即刻获得干净的 Markdown 文本。精准保留标题层级、表格结构和段落格式，支持 PDF、Word、Excel、PPT 等多种格式，无需注册，文件不留存。',
+            'upload.title': '拖拽文件到此处，或点击选择文件',
+            'upload.hint': '支持 PDF、DOCX、XLSX、PPTX 等多种格式，最大 50MB',
+            'upload.aria': '选择文件',
+            'upload.aria_remove': '移除文件',
+            'btn.convert': '转换为 Markdown',
+            'btn.converting': '转换中...',
+            'btn.copy': '复制 Markdown',
+            'btn.download': '下载 .md 文件',
+            'result.title': '转换结果',
+            'result.tab.source': 'Markdown 源码',
+            'result.tab.preview': '预览',
+            'result.chars': '字符',
+            'features.title': '为什么选择 DOC2MD',
+            'features.speed.title': '极速转换',
+            'features.speed.desc': '基于 Microsoft MarkItDown 引擎，毫秒级完成转换。无需等待，上传即处理。',
+            'features.structure.title': '结构保留',
+            'features.structure.desc': '精准识别标题层级、表格、列表、代码块等文档结构，输出格式规范的 Markdown。',
+            'features.privacy.title': '隐私安全',
+            'features.privacy.desc': '文件在服务端内存中处理，转换完成后立即销毁。不存储、不记录任何用户数据。',
+            'features.free.title': '完全免费',
+            'features.free.desc': '无需注册账号，无使用次数限制，无水印。打开浏览器即可使用。',
+            'features.deploy.title': '开源自部署',
+            'features.deploy.desc': '基于 Docker 一键部署，支持私有化安装。代码开源，可审计、可定制。',
+            'features.dev.title': '开发者友好',
+            'features.dev.desc': '提供 RESTful API 接口，轻松集成到你的工作流和自动化脚本中。',
+            'how.title': '三步完成转换',
+            'how.step1.title': '上传文件',
+            'how.step1.desc': '拖拽文件到上传区域，或点击选择本地文件。支持多种格式，最大 50MB。',
+            'how.step2.title': '自动转换',
+            'how.step2.desc': 'MarkItDown 引擎自动解析文档内容，识别文档结构并转换为 Markdown 格式。',
+            'how.step3.title': '复制或下载',
+            'how.step3.desc': '预览转换结果，一键复制 Markdown 文本，或下载为 .md 文件。',
+            'faq.title': '常见问题',
+            'faq.q1': 'DOC2MD 支持哪些文件格式？',
+            'faq.a1': '支持 PDF、DOCX、XLSX、XLS、PPTX、EPUB、TXT、CSV、HTML、JSON、Markdown 等多种常见文档格式。所有格式均基于 Microsoft MarkItDown 引擎转换。',
+            'faq.q2': '上传的文件会被保存吗？',
+            'faq.a2': '不会。文件在服务器内存中处理，转换完成后立即销毁。我们不存储、不记录任何用户上传的文件或转换结果。',
+            'faq.q3': '为什么选择 MarkItDown 而不是其他工具？',
+            'faq.a3': 'MarkItDown 是微软开源的文档转换引擎，专为 LLM 和 RAG 场景优化。它能精准保留文档结构（标题、表格、列表），输出干净的 Markdown，非常适合 AI 处理和知识库构建。',
+            'faq.q4': '文件大小有限制吗？',
+            'faq.a4': '当前单文件最大支持 50MB。对于更大的文件，建议拆分后上传，或使用 Docker 自部署版本（可调整限制）。',
+            'faq.q5': '如何自部署 DOC2MD？',
+            'faq.a5': 'DOC2MD 基于 Docker 构建，一行命令即可启动：docker run -p 8000:8000 hmilyld/doc2md。也支持 docker-compose 部署。详见项目 README。',
+            'footer.text': 'DOC2MD — 基于 <a href="https://github.com/microsoft/markitdown" target="_blank" rel="noopener">Microsoft MarkItDown</a> 构建 &nbsp;·&nbsp; <a href="https://github.com/hmilyld/doc2md" target="_blank" rel="noopener">GitHub</a>',
+            'toast.selectFile': '请选择支持的文件格式',
+            'toast.copied': '已复制到剪贴板',
+            'toast.downloading': '下载已开始',
+            'toast.convertFail': '转换失败，请重试',
+            'meta.title': 'DOC2MD — 免费文档转 Markdown 在线工具 | Microsoft MarkItDown 驱动',
+            'meta.desc': '免费在线文档转 Markdown 工具，基于 Microsoft MarkItDown 引擎。支持 PDF、Word、Excel、PPT 等多种格式，精准提取文本、表格，保留文档结构。无需注册，即传即转。',
+            'meta.keywords': '文档转Markdown, PDF转MD, DOCX转MD, 在线转换, MarkItDown, 免费工具, 文档转换',
+            'og.title': 'DOC2MD — 免费文档转 Markdown 在线工具',
+            'og.desc': '基于 Microsoft MarkItDown 引擎，支持 PDF、Word、Excel、PPT 等多种格式，精准提取文档内容并转换为干净的 Markdown 格式。'
+        },
+        en: {
+            'nav.features': 'Features',
+            'nav.how': 'How It Works',
+            'nav.faq': 'FAQ',
+            'nav.markitdown': 'MarkItDown ↗',
+            'hero.badge': 'Powered by Microsoft MarkItDown',
+            'hero.title': 'Document to Markdown<br>Simple, Accurate, Free',
+            'hero.desc': 'Upload a document and get clean Markdown instantly. Preserves headings, tables, and formatting. Supports PDF, Word, Excel, PowerPoint, and more. No sign-up required, files are never stored.',
+            'upload.title': 'Drag & drop a file here, or click to select',
+            'upload.hint': 'Supports PDF, DOCX, XLSX, PPTX, and more — max 50MB',
+            'upload.aria': 'Select a file',
+            'upload.aria_remove': 'Remove file',
+            'btn.convert': 'Convert to Markdown',
+            'btn.converting': 'Converting...',
+            'btn.copy': 'Copy Markdown',
+            'btn.download': 'Download .md file',
+            'result.title': 'Conversion Result',
+            'result.tab.source': 'Markdown Source',
+            'result.tab.preview': 'Preview',
+            'result.chars': 'characters',
+            'features.title': 'Why Choose DOC2MD',
+            'features.speed.title': 'Lightning Fast',
+            'features.speed.desc': 'Powered by the Microsoft MarkItDown engine, conversions complete in milliseconds. No waiting, just upload and go.',
+            'features.structure.title': 'Structure Preserved',
+            'features.structure.desc': 'Accurately recognizes headings, tables, lists, code blocks, and more, outputting well-formatted Markdown.',
+            'features.privacy.title': 'Privacy First',
+            'features.privacy.desc': 'Files are processed in server memory and destroyed immediately after conversion. No storage, no logs.',
+            'features.free.title': 'Completely Free',
+            'features.free.desc': 'No sign-up required, no usage limits, no watermarks. Just open your browser and start converting.',
+            'features.deploy.title': 'Open Source & Self-hosted',
+            'features.deploy.desc': 'Deploy with a single Docker command. Supports private installations. Open source, auditable, and customizable.',
+            'features.dev.title': 'Developer Friendly',
+            'features.dev.desc': 'RESTful API for easy integration into your workflows and automation scripts.',
+            'how.title': 'Three Simple Steps',
+            'how.step1.title': 'Upload File',
+            'how.step1.desc': 'Drag a file to the upload area or click to select a local file. Supports multiple formats up to 50MB.',
+            'how.step2.title': 'Auto Convert',
+            'how.step2.desc': 'The MarkItDown engine parses the document, recognizes its structure, and converts it to Markdown.',
+            'how.step3.title': 'Copy or Download',
+            'how.step3.desc': 'Preview the result, copy the Markdown text with one click, or download as a .md file.',
+            'faq.title': 'Frequently Asked Questions',
+            'faq.q1': 'What file formats does DOC2MD support?',
+            'faq.a1': 'We support PDF, DOCX, XLSX, XLS, PPTX, EPUB, TXT, CSV, HTML, JSON, Markdown, and more. All conversions use the Microsoft MarkItDown engine.',
+            'faq.q2': 'Are uploaded files stored?',
+            'faq.a2': 'No. Files are processed in server memory and destroyed immediately after conversion. We do not store or log any uploaded files or conversion results.',
+            'faq.q3': 'Why MarkItDown over other tools?',
+            'faq.a3': 'MarkItDown is Microsoft\'s open-source document conversion engine, optimized for LLM and RAG scenarios. It accurately preserves document structure (headings, tables, lists) and outputs clean Markdown.',
+            'faq.q4': 'Is there a file size limit?',
+            'faq.a4': 'The current limit is 50MB per file. For larger files, consider splitting them or using the self-hosted Docker version where limits can be adjusted.',
+            'faq.q5': 'How do I self-host DOC2MD?',
+            'faq.a5': 'DOC2MD is Docker-based and starts with a single command: docker run -p 8000:8000 hmilyld/doc2md. Docker Compose is also supported. See the project README for details.',
+            'footer.text': 'DOC2MD — Built with <a href="https://github.com/microsoft/markitdown" target="_blank" rel="noopener">Microsoft MarkItDown</a> &nbsp;·&nbsp; <a href="https://github.com/hmilyld/doc2md" target="_blank" rel="noopener">GitHub</a>',
+            'toast.selectFile': 'Please select a supported file format',
+            'toast.copied': 'Copied to clipboard',
+            'toast.downloading': 'Download started',
+            'toast.convertFail': 'Conversion failed, please try again',
+            'meta.title': 'DOC2MD — Free Document to Markdown Converter | Powered by MarkItDown',
+            'meta.desc': 'Free online document to Markdown converter powered by Microsoft MarkItDown. Supports PDF, Word, Excel, PowerPoint, and more. Accurately extracts text, tables, and formatting. No sign-up required.',
+            'meta.keywords': 'document to Markdown, PDF to MD, DOCX to MD, online converter, MarkItDown, free tool, document conversion',
+            'og.title': 'DOC2MD — Free Document to Markdown Converter',
+            'og.desc': 'Powered by Microsoft MarkItDown. Supports PDF, Word, Excel, PowerPoint, and more. Accurately extracts document content into clean Markdown format.'
+        },
+        ja: {
+            'nav.features': '機能',
+            'nav.how': '使い方',
+            'nav.faq': 'よくある質問',
+            'nav.markitdown': 'MarkItDown ↗',
+            'hero.badge': 'Microsoft MarkItDown エンジン搭載',
+            'hero.title': 'ドキュメントを Markdown に<br>シンプル・正確・無料',
+            'hero.desc': 'ドキュメントをアップロードすると、すぐにクリーンな Markdown テキストが得られます。見出し、表、段落の書式を保持。PDF、Word、Excel、PowerPoint など複数フォーマット対応。登録不要、ファイルは保存されません。',
+            'upload.title': 'ファイルをドラッグ＆ドロップ、またはクリックして選択',
+            'upload.hint': 'PDF、DOCX、XLSX、PPTX など複数フォーマット対応（最大 50MB）',
+            'upload.aria': 'ファイルを選択',
+            'upload.aria_remove': 'ファイルを削除',
+            'btn.convert': 'Markdown に変換',
+            'btn.converting': '変換中...',
+            'btn.copy': 'Markdown をコピー',
+            'btn.download': '.md ファイルをダウンロード',
+            'result.title': '変換結果',
+            'result.tab.source': 'Markdown ソース',
+            'result.tab.preview': 'プレビュー',
+            'result.chars': '文字',
+            'features.title': 'DOC2MD を選ぶ理由',
+            'features.speed.title': '超高速変換',
+            'features.speed.desc': 'Microsoft MarkItDown エンジンにより、ミリ秒単位で変換完了。待つ必要なし。',
+            'features.structure.title': '構造保持',
+            'features.structure.desc': '見出し、表、リスト、コードブロックなどのドキュメント構造を正確に認識し、フォーマットされた Markdown を出力。',
+            'features.privacy.title': 'プライバシー最優先',
+            'features.privacy.desc': 'ファイルはサーバーのメモリで処理され、変換後すぐに破棄されます。保存も記録もしません。',
+            'features.free.title': '完全無料',
+            'features.free.desc': '登録不要、利用制限なし、ウォーターマークなし。ブラウザを開くだけで使えます。',
+            'features.deploy.title': 'オープンソース＆セルフホスト',
+            'features.deploy.desc': 'Docker コマンド1つでデプロイ。プライベートインストール対応。オープンソースで監査・カスタマイズ可能。',
+            'features.dev.title': '開発者フレンドリー',
+            'features.dev.desc': 'RESTful API でワークフローと自動化スクリプトへの簡単統合。',
+            'how.title': '3ステップで完了',
+            'how.step1.title': 'ファイルをアップロード',
+            'how.step1.desc': 'ファイルをドラッグするかクリックして選択。複数フォーマット対応、最大 50MB。',
+            'how.step2.title': '自動変換',
+            'how.step2.desc': 'MarkItDown エンジンがドキュメントを解析し、構造を認識して Markdown に変換。',
+            'how.step3.title': 'コピーまたはダウンロード',
+            'how.step3.desc': '結果をプレビューし、ワンクリックで Markdown をコピー、または .md ファイルとしてダウンロード。',
+            'faq.title': 'よくある質問',
+            'faq.q1': 'DOC2MD はどのファイル形式に対応していますか？',
+            'faq.a1': 'PDF、DOCX、XLSX、XLS、PPTX、EPUB、TXT、CSV、HTML、JSON、Markdown など、一般的なドキュメント形式に対応しています。すべて Microsoft MarkItDown エンジンで変換されます。',
+            'faq.q2': 'アップロードしたファイルは保存されますか？',
+            'faq.a2': 'いいえ。ファイルはサーバーのメモリで処理され、変換後にすぐに破棄されます。アップロードされたファイルや変換結果を保存・記録することはありません。',
+            'faq.q3': 'なぜ他のツールではなく MarkItDown なのですか？',
+            'faq.a3': 'MarkItDown は Microsoft がオープンソースとして公開したドキュメント変換エンジンで、LLM や RAG シナリオに最適化されています。ドキュメント構造（見出し、表、リスト）を正確に保持し、クリーンな Markdown を出力します。',
+            'faq.q4': 'ファイルサイズの制限はありますか？',
+            'faq.a4': '現在、1ファイルあたり最大 50MB です。より大きなファイルは分割してアップロードするか、Docker 版セルフホスト（制限調整可能）をご利用ください。',
+            'faq.q5': 'DOC2MD をセルフホストするにはどうすればいいですか？',
+            'faq.a5': 'DOC2MD は Docker ベースで、1コマンドで起動できます：docker run -p 8000:8000 hmilyld/doc2md。Docker Compose もサポート。詳細は README をご覧ください。',
+            'footer.text': 'DOC2MD — <a href="https://github.com/microsoft/markitdown" target="_blank" rel="noopener">Microsoft MarkItDown</a> で構築 &nbsp;·&nbsp; <a href="https://github.com/hmilyld/doc2md" target="_blank" rel="noopener">GitHub</a>',
+            'toast.selectFile': '対応するファイル形式を選択してください',
+            'toast.copied': 'クリップボードにコピーしました',
+            'toast.downloading': 'ダウンロードを開始しました',
+            'toast.convertFail': '変換に失敗しました。もう一度お試しください',
+            'meta.title': 'DOC2MD — 無料ドキュメント Markdown 変換ツール | MarkItDown 搭載',
+            'meta.desc': 'Microsoft MarkItDown エンジン搭載の無料オンラインドキュメント Markdown 変換ツール。PDF、Word、Excel、PowerPoint など複数フォーマット対応。登録不要。',
+            'meta.keywords': 'ドキュメント Markdown 変換, PDF MD 変換, DOCX MD 変換, オンライン変換, MarkItDown, 無料ツール',
+            'og.title': 'DOC2MD — 無料ドキュメント Markdown 変換ツール',
+            'og.desc': 'Microsoft MarkItDown エンジン搭載。PDF、Word、Excel、PowerPoint など複数フォーマット対応。'
+        },
+        ko: {
+            'nav.features': '기능',
+            'nav.how': '사용 방법',
+            'nav.faq': '자주 묻는 질문',
+            'nav.markitdown': 'MarkItDown ↗',
+            'hero.badge': 'Microsoft MarkItDown 엔진 탑재',
+            'hero.title': '문서를 Markdown으로<br>간편하고, 정확하고, 무료',
+            'hero.desc': '문서를 업로드하면 깔끔한 Markdown 텍스트를 즉시 얻을 수 있습니다. 제목, 표, 단락 서식을 보존합니다. PDF, Word, Excel, PowerPoint 등 다양한 형식 지원. 가입 불필요, 파일 저장 없음.',
+            'upload.title': '파일을 드래그 앤 드롭하거나 클릭하여 선택',
+            'upload.hint': 'PDF, DOCX, XLSX, PPTX 등 다양한 형식 지원 (최대 50MB)',
+            'upload.aria': '파일 선택',
+            'upload.aria_remove': '파일 삭제',
+            'btn.convert': 'Markdown으로 변환',
+            'btn.converting': '변환 중...',
+            'btn.copy': 'Markdown 복사',
+            'btn.download': '.md 파일 다운로드',
+            'result.title': '변환 결과',
+            'result.tab.source': 'Markdown 소스',
+            'result.tab.preview': '미리보기',
+            'result.chars': '자',
+            'features.title': 'DOC2MD를 선택하는 이유',
+            'features.speed.title': '초고속 변환',
+            'features.speed.desc': 'Microsoft MarkItDown 엔진으로 밀리초 단위 변환. 대기 없이 업로드만 하면 처리됩니다.',
+            'features.structure.title': '구조 보존',
+            'features.structure.desc': '제목, 표, 목록, 코드 블록 등 문서 구조를 정확히 인식하여 형식화된 Markdown을 출력합니다.',
+            'features.privacy.title': '개인정보 보호',
+            'features.privacy.desc': '파일은 서버 메모리에서 처리되며 변환 후 즉시 파기됩니다. 저장이나 기록이 없습니다.',
+            'features.free.title': '완전 무료',
+            'features.free.desc': '가입 불필요, 사용 제한 없음, 워터마크 없음. 브라우저만 열면 바로 사용 가능.',
+            'features.deploy.title': '오픈 소스 및 셀프 호스팅',
+            'features.deploy.desc': 'Docker 명령어 하나로 배포. 프라이빗 설치 지원. 오픈 소스로 감사 및 커스터마이즈 가능.',
+            'features.dev.title': '개발자 친화적',
+            'features.dev.desc': 'RESTful API로 워크플로우와 자동화 스크립트에 쉽게 통합.',
+            'how.title': '3단계로 완성',
+            'how.step1.title': '파일 업로드',
+            'how.step1.desc': '파일을 끌어다 놓거나 클릭하여 선택. 다양한 형식 지원, 최대 50MB.',
+            'how.step2.title': '자동 변환',
+            'how.step2.desc': 'MarkItDown 엔진이 문서를 분석하고 구조를 인식하여 Markdown으로 변환합니다.',
+            'how.step3.title': '복사 또는 다운로드',
+            'how.step3.desc': '결과를 미리보고, 원클릭으로 Markdown을 복사하거나 .md 파일로 다운로드.',
+            'faq.title': '자주 묻는 질문',
+            'faq.q1': 'DOC2MD는 어떤 파일 형식을 지원하나요?',
+            'faq.a1': 'PDF, DOCX, XLSX, XLS, PPTX, EPUB, TXT, CSV, HTML, JSON, Markdown 등 일반적인 문서 형식을 지원합니다. 모든 변환은 Microsoft MarkItDown 엔진을 사용합니다.',
+            'faq.q2': '업로드된 파일은 저장되나요?',
+            'faq.a2': '아니요. 파일은 서버 메모리에서 처리되며 변환 후 즉시 파기됩니다. 업로드된 파일이나 변환 결과를 저장하거나 기록하지 않습니다.',
+            'faq.q3': '왜 다른 도구 대신 MarkItDown인가요?',
+            'faq.a3': 'MarkItDown는 마이크로소프트가 공개한 오픈 소스 문서 변환 엔진으로, LLM 및 RAG 시나리오에 최적화되어 있습니다. 문서 구조를 정확히 보존하고 깔끔한 Markdown을 출력합니다.',
+            'faq.q4': '파일 크기 제한이 있나요?',
+            'faq.a4': '현재 파일당 최대 50MB입니다. 더 큰 파일은 분할하여 업로드하거나 Docker 셀프 호스트 버전(제한 조정 가능)을 사용하세요.',
+            'faq.q5': 'DOC2MD를 셀프 호스트하려면 어떻게 하나요?',
+            'faq.a5': 'DOC2MD는 Docker 기반으로 단일 명령어로 시작됩니다: docker run -p 8000:8000 hmilyld/doc2md. Docker Compose도 지원됩니다. 자세한 내용은 프로젝트 README를 참조하세요.',
+            'footer.text': 'DOC2MD — <a href="https://github.com/microsoft/markitdown" target="_blank" rel="noopener">Microsoft MarkItDown</a>로 구축 &nbsp;·&nbsp; <a href="https://github.com/hmilyld/doc2md" target="_blank" rel="noopener">GitHub</a>',
+            'toast.selectFile': '지원되는 파일 형식을 선택해 주세요',
+            'toast.copied': '클립보드에 복사되었습니다',
+            'toast.downloading': '다운로드가 시작되었습니다',
+            'toast.convertFail': '변환에 실패했습니다. 다시 시도해 주세요',
+            'meta.title': 'DOC2MD — 무료 문서 Markdown 변환 도구 | MarkItDown 탑재',
+            'meta.desc': 'Microsoft MarkItDown 엔진 기반 무료 온라인 문서 Markdown 변환 도구. PDF, Word, Excel, PowerPoint 등 다양한 형식 지원. 가입 불필요.',
+            'meta.keywords': '문서 Markdown 변환, PDF MD 변환, DOCX MD 변환, 온라인 변환, MarkItDown, 무료 도구',
+            'og.title': 'DOC2MD — 무료 문서 Markdown 변환 도구',
+            'og.desc': 'Microsoft MarkItDown 엔진 기반. PDF, Word, Excel, PowerPoint 등 다양한 형식 지원.'
+        },
+        ru: {
+            'nav.features': 'Функции',
+            'nav.how': 'Инструкция',
+            'nav.faq': 'FAQ',
+            'nav.markitdown': 'MarkItDown ↗',
+            'hero.badge': 'На базе Microsoft MarkItDown',
+            'hero.title': 'Документ в Markdown<br>Просто, точно, бесплатно',
+            'hero.desc': 'Загрузите документ и мгновенно получите чистый Markdown. Сохраняет заголовки, таблицы и форматирование. Поддерживает PDF, Word, Excel, PowerPoint и другие форматы. Без регистрации, файлы не сохраняются.',
+            'upload.title': 'Перетащите файл сюда или нажмите для выбора',
+            'upload.hint': 'Поддерживает PDF, DOCX, XLSX, PPTX и другие — до 50 МБ',
+            'upload.aria': 'Выбрать файл',
+            'upload.aria_remove': 'Удалить файл',
+            'btn.convert': 'Конвертировать в Markdown',
+            'btn.converting': 'Конвертация...',
+            'btn.copy': 'Копировать Markdown',
+            'btn.download': 'Скачать .md файл',
+            'result.title': 'Результат конвертации',
+            'result.tab.source': 'Исходный Markdown',
+            'result.tab.preview': 'Предпросмотр',
+            'result.chars': 'символов',
+            'features.title': 'Почему выбирают DOC2MD',
+            'features.speed.title': 'Молниеносная скорость',
+            'features.speed.desc': 'Движок Microsoft MarkItDown конвертирует за миллисекунды. Без ожидания — загрузите и получите результат.',
+            'features.structure.title': 'Сохранение структуры',
+            'features.structure.desc': 'Точно распознаёт заголовки, таблицы, списки, блоки кода и выводит отформатированный Markdown.',
+            'features.privacy.title': 'Конфиденциальность',
+            'features.privacy.desc': 'Файлы обрабатываются в памяти сервера и уничтожаются сразу после конвертации. Никакого хранения или логирования.',
+            'features.free.title': 'Полностью бесплатно',
+            'features.free.desc': 'Без регистрации, без ограничений, без водяных знаков. Просто откройте браузер и конвертируйте.',
+            'features.deploy.title': 'Открытый исходный код',
+            'features.deploy.desc': 'Развёртывание одной командой Docker. Поддержка приватной установки. Открытый код, аудируемый и настраиваемый.',
+            'features.dev.title': 'Удобно для разработчиков',
+            'features.dev.desc': 'RESTful API для лёгкой интеграции в рабочие процессы и скрипты автоматизации.',
+            'how.title': 'Три простых шага',
+            'how.step1.title': 'Загрузите файл',
+            'how.step1.desc': 'Перетащите файл или нажмите для выбора. Поддержка множества форматов до 50 МБ.',
+            'how.step2.title': 'Автоконвертация',
+            'how.step2.desc': 'Движок MarkItDown анализирует документ, распознаёт структуру и конвертирует в Markdown.',
+            'how.step3.title': 'Копируйте или скачивайте',
+            'how.step3.desc': 'Предпросмотр результата, копирование Markdown одним кликом или скачивание .md файла.',
+            'faq.title': 'Часто задаваемые вопросы',
+            'faq.q1': 'Какие форматы поддерживает DOC2MD?',
+            'faq.a1': 'PDF, DOCX, XLSX, XLS, PPTX, EPUB, TXT, CSV, HTML, JSON, Markdown и другие. Все конвертации выполняются движком Microsoft MarkItDown.',
+            'faq.q2': 'Сохраняются ли загруженные файлы?',
+            'faq.a2': 'Нет. Файлы обрабатываются в памяти сервера и уничтожаются сразу после конвертации. Мы не храним и не ведём журнал загрузок или результатов.',
+            'faq.q3': 'Почему MarkItDown, а не другие инструменты?',
+            'faq.a3': 'MarkItDown — это движок с открытым исходным кодом от Microsoft, оптимизированный для LLM и RAG. Он точно сохраняет структуру документа и выводит чистый Markdown.',
+            'faq.q4': 'Есть ли ограничение на размер файла?',
+            'faq.a4': 'Текущий лимит — 50 МБ на файл. Для больших файлов разбейте их или используйте самодостаточную Docker-версию.',
+            'faq.q5': 'Как развернуть DOC2MD самостоятельно?',
+            'faq.a5': 'DOC2MD работает на Docker и запускается одной командой: docker run -p 8000:8000 hmilyld/doc2md. Также поддерживается Docker Compose. Подробности в README.',
+            'footer.text': 'DOC2MD — построен на <a href="https://github.com/microsoft/markitdown" target="_blank" rel="noopener">Microsoft MarkItDown</a> &nbsp;·&nbsp; <a href="https://github.com/hmilyld/doc2md" target="_blank" rel="noopener">GitHub</a>',
+            'toast.selectFile': 'Выберите поддерживаемый формат файла',
+            'toast.copied': 'Скопировано в буфер обмена',
+            'toast.downloading': 'Загрузка началась',
+            'toast.convertFail': 'Ошибка конвертации, попробуйте ещё раз',
+            'meta.title': 'DOC2MD — бесплатный конвертер документов в Markdown | На базе MarkItDown',
+            'meta.desc': 'Бесплатный онлайн-конвертер документов в Markdown на базе Microsoft MarkItDown. Поддерживает PDF, Word, Excel и другие форматы. Без регистрации.',
+            'meta.keywords': 'конвертер в Markdown, PDF в MD, DOCX в MD, онлайн конвертер, MarkItDown, бесплатный инструмент',
+            'og.title': 'DOC2MD — бесплатный конвертер документов в Markdown',
+            'og.desc': 'На базе Microsoft MarkItDown. Поддерживает PDF, Word, Excel, PowerPoint и другие форматы.'
+        }
+    };
+
+    let currentLang = 'zh';
+
+    function detectLanguage() {
+        const urlLang = new URLSearchParams(window.location.search).get('lang');
+        if (urlLang && I18N[urlLang]) return urlLang;
+        const stored = localStorage.getItem('lang');
+        if (stored && I18N[stored]) return stored;
+        const navLang = (navigator.language || navigator.userLanguage || 'zh').toLowerCase();
+        if (navLang.startsWith('zh')) return 'zh';
+        if (navLang.startsWith('ja')) return 'ja';
+        if (navLang.startsWith('ko')) return 'ko';
+        if (navLang.startsWith('ru')) return 'ru';
+        return 'en';
+    }
+
+    function t(key) {
+        return (I18N[currentLang] && I18N[currentLang][key]) || (I18N.zh && I18N.zh[key]) || key;
+    }
+
+    function applyLanguage(lang) {
+        currentLang = lang;
+        localStorage.setItem('lang', lang);
+        document.documentElement.lang = lang === 'zh' ? 'zh-CN' : lang;
+
+        document.querySelectorAll('[data-i18n]').forEach(function(el) {
+            var key = el.getAttribute('data-i18n');
+            var text = t(key);
+            el.innerHTML = text;
+        });
+
+        document.querySelectorAll('[data-i18n-html]').forEach(function(el) {
+            var key = el.getAttribute('data-i18n-html');
+            el.innerHTML = t(key);
+        });
+
+        document.querySelectorAll('[data-i18n-aria-label]').forEach(function(el) {
+            var key = el.getAttribute('data-i18n-aria-label');
+            el.setAttribute('aria-label', t(key));
+        });
+
+        document.title = t('meta.title');
+
+        var metaDesc = document.querySelector('meta[name="description"]');
+        if (metaDesc) metaDesc.setAttribute('content', t('meta.desc'));
+
+        var metaKw = document.querySelector('meta[name="keywords"]');
+        if (metaKw) metaKw.setAttribute('content', t('meta.keywords'));
+
+        var ogTitle = document.querySelector('meta[property="og:title"]');
+        if (ogTitle) ogTitle.setAttribute('content', t('og.title'));
+        var ogDesc = document.querySelector('meta[property="og:description"]');
+        if (ogDesc) ogDesc.setAttribute('content', t('og.desc'));
+
+        var twTitle = document.querySelector('meta[name="twitter:title"]');
+        if (twTitle) twTitle.setAttribute('content', t('og.title'));
+        var twDesc = document.querySelector('meta[name="twitter:description"]');
+        if (twDesc) twDesc.setAttribute('content', t('og.desc'));
+
+        var ldScript = document.querySelector('script[type="application/ld+json"]');
+        if (ldScript) {
+            try {
+                var ld = JSON.parse(ldScript.textContent);
+                ld.description = t('meta.desc');
+                ldScript.textContent = JSON.stringify(ld, null, 4);
+            } catch (e) {}
+        }
+
+        var langBtnEl = document.getElementById('langBtn');
+        var endonyms = { zh: '中文', en: 'EN', ja: '日本語', ko: '한국어', ru: 'RU' };
+        if (langBtnEl) langBtnEl.textContent = endonyms[lang] || lang;
+
+        document.querySelectorAll('#langDropdown button').forEach(function(btn) {
+            btn.classList.toggle('active', btn.dataset.lang === lang);
+        });
+    }
+
+    // ===== DOM Elements =====
+    var uploadZone = document.getElementById('uploadZone');
+    var fileInput = document.getElementById('fileInput');
+    var fileInfo = document.getElementById('fileInfo');
+    var fileName = document.getElementById('fileName');
+    var fileSize = document.getElementById('fileSize');
+    var removeFile = document.getElementById('removeFile');
+    var convertBtn = document.getElementById('convertBtn');
+    var progressBar = document.getElementById('progressBar');
+    var progressFill = document.getElementById('progressFill');
+    var resultSection = document.getElementById('resultSection');
+    var markdownSource = document.getElementById('markdownSource');
+    var markdownPreview = document.getElementById('markdownPreview');
+    var resultMeta = document.getElementById('resultMeta');
+    var copyBtn = document.getElementById('copyBtn');
+    var downloadBtn = document.getElementById('downloadBtn');
+    var toast = document.getElementById('toast');
+
+    var currentFile = null;
+    var currentMarkdown = '';
+    var currentFilename = '';
+
+    var ALLOWED_EXTS = ['.pdf', '.docx', '.xlsx', '.xls', '.pptx', '.epub', '.txt', '.csv', '.html', '.htm', '.json', '.jsonl', '.md', '.markdown'];
+
+    // ===== File Handling =====
+    function formatSize(bytes) {
+        if (bytes < 1024) return bytes + ' B';
+        if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+        return (bytes / 1024 / 1024).toFixed(1) + ' MB';
+    }
+
+    function selectFile(file) {
+        if (!file) return;
+        var ext = '.' + file.name.split('.').pop().toLowerCase();
+        if (!ALLOWED_EXTS.includes(ext)) {
+            showToast(t('toast.selectFile'));
+            return;
+        }
+        currentFile = file;
+        fileName.textContent = file.name;
+        fileSize.textContent = formatSize(file.size);
+        fileInfo.classList.add('visible');
+        convertBtn.disabled = false;
+        resultSection.classList.remove('visible');
+    }
+
+    function clearFile() {
+        currentFile = null;
+        fileInput.value = '';
+        fileInfo.classList.remove('visible');
+        convertBtn.disabled = true;
+        resultSection.classList.remove('visible');
+    }
+
+    // Drag & Drop
+    uploadZone.addEventListener('dragover', function(e) {
+        e.preventDefault();
+        uploadZone.classList.add('dragover');
+    });
+    uploadZone.addEventListener('dragleave', function() {
+        uploadZone.classList.remove('dragover');
+    });
+    uploadZone.addEventListener('drop', function(e) {
+        e.preventDefault();
+        uploadZone.classList.remove('dragover');
+        selectFile(e.dataTransfer.files[0]);
+    });
+
+    // File Input
+    fileInput.addEventListener('change', function(e) {
+        selectFile(e.target.files[0]);
+    });
+
+    // Remove File
+    removeFile.addEventListener('click', function(e) {
+        e.stopPropagation();
+        clearFile();
+    });
+
+    // ===== Convert =====
+    convertBtn.addEventListener('click', async function() {
+        if (!currentFile) return;
+
+        convertBtn.disabled = true;
+        convertBtn.querySelector('[data-i18n]').innerHTML = t('btn.converting');
+        progressBar.classList.add('visible', 'indeterminate');
+        resultSection.classList.remove('visible');
+
+        try {
+            var formData = new FormData();
+            formData.append('file', currentFile);
+
+            var resp = await fetch('/api/convert', {
+                method: 'POST',
+                body: formData,
+            });
+
+            if (!resp.ok) {
+                var err = await resp.json().catch(function() { return { detail: 'Conversion failed' }; });
+                throw new Error(err.detail || t('toast.convertFail'));
+            }
+
+            var data = await resp.json();
+            currentMarkdown = data.markdown;
+            currentFilename = data.filename.replace(/\.[^.]+$/, '');
+
+            markdownSource.textContent = currentMarkdown;
+            resultMeta.textContent = data.char_count.toLocaleString() + ' ' + t('result.chars');
+            resultSection.classList.add('visible');
+
+            renderMarkdownPreview(currentMarkdown);
+            resultSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+        } catch (err) {
+            showToast(err.message || t('toast.convertFail'));
+        } finally {
+            convertBtn.disabled = false;
+            convertBtn.querySelector('[data-i18n]').innerHTML = t('btn.convert');
+            progressBar.classList.remove('visible', 'indeterminate');
+        }
+    });
+
+    // ===== Tabs =====
+    document.querySelectorAll('.result-tab').forEach(function(tab) {
+        tab.addEventListener('click', function() {
+            document.querySelectorAll('.result-tab').forEach(function(t) { t.classList.remove('active'); });
+            tab.classList.add('active');
+
+            var mode = tab.dataset.tab;
+            if (mode === 'source') {
+                markdownSource.style.display = '';
+                markdownPreview.classList.remove('visible');
+            } else {
+                markdownSource.style.display = 'none';
+                markdownPreview.classList.add('visible');
+            }
+        });
+    });
+
+    // ===== Simple Markdown -> HTML Renderer =====
+    function renderMarkdownPreview(md) {
+        var html = md
+            .replace(/```(\w*)\n([\s\S]*?)```/g, '<pre><code>$2</code></pre>')
+            .replace(/`([^`]+)`/g, '<code>$1</code>')
+            .replace(/^#### (.+)$/gm, '<h4>$1</h4>')
+            .replace(/^### (.+)$/gm, '<h3>$1</h3>')
+            .replace(/^## (.+)$/gm, '<h2>$1</h2>')
+            .replace(/^# (.+)$/gm, '<h1>$1</h1>')
+            .replace(/\*\*\*(.+?)\*\*\*/g, '<strong><em>$1</em></strong>')
+            .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+            .replace(/\*(.+?)\*/g, '<em>$1</em>')
+            .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
+            .replace(/!\[([^\]]*)\]\(([^)]+)\)/g, '<img src="$2" alt="$1">')
+            .replace(/^> (.+)$/gm, '<blockquote>$1</blockquote>')
+            .replace(/^---$/gm, '<hr>')
+            .replace(/^[\-\*] (.+)$/gm, '<li>$1</li>')
+            .replace(/^\|(.+)\|$/gm, function(match, content) {
+                var cells = content.split('|').map(function(c) { return c.trim(); });
+                if (cells.every(function(c) { return /^[-:]+$/.test(c); })) return '';
+                return '<tr>' + cells.map(function(c) { return '<td>' + c + '</td>'; }).join('') + '</tr>';
+            });
+
+        html = html.replace(/(<li>.*?<\/li>\n?)+/g, function(match) { return '<ul>' + match + '</ul>'; });
+        html = html.replace(/(<tr>.*?<\/tr>\n?)+/g, function(match) { return '<table>' + match + '</table>'; });
+        html = html.split('\n').map(function(line) {
+            var trimmed = line.trim();
+            if (!trimmed) return '';
+            if (/^<(h[1-6]|ul|ol|li|table|tr|td|th|pre|blockquote|hr|img|a|strong|em)/.test(trimmed)) return trimmed;
+            return '<p>' + trimmed + '</p>';
+        }).join('\n');
+
+        markdownPreview.innerHTML = html;
+    }
+
+    // ===== Copy & Download =====
+    copyBtn.addEventListener('click', async function() {
+        try {
+            await navigator.clipboard.writeText(currentMarkdown);
+            showToast(t('toast.copied'));
+        } catch (e) {
+            var ta = document.createElement('textarea');
+            ta.value = currentMarkdown;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+            showToast(t('toast.copied'));
+        }
+    });
+
+    downloadBtn.addEventListener('click', function() {
+        var blob = new Blob([currentMarkdown], { type: 'text/markdown' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = (currentFilename || 'converted') + '.md';
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast(t('toast.downloading'));
+    });
+
+    // ===== FAQ Accordion =====
+    document.querySelectorAll('.faq-question').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+            var item = btn.parentElement;
+            var isOpen = item.classList.contains('open');
+            document.querySelectorAll('.faq-item').forEach(function(i) { i.classList.remove('open'); });
+            if (!isOpen) item.classList.add('open');
+            btn.setAttribute('aria-expanded', !isOpen);
+        });
+    });
+
+    // ===== Toast =====
+    function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add('visible');
+        setTimeout(function() { toast.classList.remove('visible'); }, 2500);
+    }
+
+    // ===== Language Switcher =====
+    var langBtn = document.getElementById('langBtn');
+    var langDropdown = document.getElementById('langDropdown');
+
+    langBtn.addEventListener('click', function(e) {
+        e.stopPropagation();
+        var isVisible = langDropdown.classList.contains('visible');
+        langDropdown.classList.toggle('visible', !isVisible);
+        langBtn.setAttribute('aria-expanded', !isVisible);
+    });
+
+    document.querySelectorAll('#langDropdown button').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+            applyLanguage(btn.dataset.lang);
+            langDropdown.classList.remove('visible');
+            langBtn.setAttribute('aria-expanded', 'false');
+        });
+    });
+
+    document.addEventListener('click', function() {
+        langDropdown.classList.remove('visible');
+        langBtn.setAttribute('aria-expanded', 'false');
+    });
+
+    // ===== Hamburger Menu =====
+    var navHamburger = document.getElementById('navHamburger');
+    var navLinks = document.getElementById('navLinks');
+
+    navHamburger.addEventListener('click', function() {
+        var isOpen = navLinks.classList.toggle('open');
+        navHamburger.setAttribute('aria-expanded', isOpen);
+    });
+
+    navLinks.querySelectorAll('a').forEach(function(link) {
+        link.addEventListener('click', function() {
+            navLinks.classList.remove('open');
+            navHamburger.setAttribute('aria-expanded', 'false');
+        });
+    });
+
+    // ===== Initialize =====
+    applyLanguage(detectLanguage());
+
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,14 @@
+services:
+    doc2md:
+        build: .
+        image: hmilyld/doc2md:latest
+        container_name: doc2md
+        ports:
+            - "8000:8000"
+        restart: unless-stopped
+        environment:
+            - TZ=Asia/Shanghai
+        deploy:
+            resources:
+                limits:
+                    memory: 1G
