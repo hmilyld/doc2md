@@ -26,14 +26,16 @@ docker run -d -p 8000:8000 hmilyld/doc2md
 
 ## Architecture
 
-Single-module Python app, no database, no state.
+Multi-module Python app, no database, no state.
 
-- **`app/main.py`** — FastAPI backend. Two routes: `POST /api/convert` (accepts file upload, returns JSON `{filename, markdown, char_count}`) and `GET /api/health`. Serves the SPA from `app/static/`.
+- **`app/main.py`** — FastAPI backend. Two routes: `POST /api/convert` (accepts file upload, returns JSON `{filename, markdown, char_count, stats}`) and `GET /api/health`. Serves the SPA from `app/static/`. Uses async executors for PDF conversion to avoid blocking the event loop.
+- **`app/converters/`** — Package containing document conversion logic.
+  - **`app/converters/robust_pdf_converter.py`** — PDF converter with per-page error handling and fallback mechanisms. Uses pdfplumber as primary engine, PyMuPDF as fallback for failed pages.
 - **`app/static/index.html`** — Self-contained SPA (vanilla HTML/CSS/JS, Vercel Geist design system). Handles drag-and-drop upload, calls the API, renders Markdown preview inline. Includes i18n system for 5 languages (zh, en, ja, ko, ru).
 - **`Dockerfile`** — Multi-stage build (builder installs deps, runtime runs as non-root). Health check hits `/api/health`.
 - **`docker-compose.yml`** — Single service, port 8000, 1GB memory limit.
 
-Conversion flow: user uploads document -> FastAPI validates extension and size (50MB max) -> writes to temp file (suffix matches original extension) -> `MarkItDown().convert()` -> returns Markdown -> temp file deleted.
+Conversion flow: user uploads document -> FastAPI validates extension and size (50MB max) -> writes to temp file (suffix matches original extension) -> For PDFs: `RobustPdfConverter.convert()` with per-page error handling; For other formats: `MarkItDown().convert()` -> returns Markdown with conversion statistics -> temp file deleted.
 
 ## i18n System
 
@@ -46,3 +48,6 @@ Translations are inline in the `<script>` block as an `I18N` object with keys fo
 - Frontend is a single HTML file with inline CSS/JS — no build step, no framework.
 - CORS is fully open (`allow_origins=["*"]`) for cross-origin API access.
 - `tmp_path` is initialized to `None` before the `try` block to prevent `UnboundLocalError` in the `finally` clause.
+- PDF conversion uses `RobustPdfConverter` with per-page error handling; other formats use `MarkItDown`.
+- API returns `{filename, markdown, char_count, stats}` for all file types (stats includes `total_pages`, `converted_pages`, `skipped_pages`, `failed_pages`, `conversion_time`).
+- PDF conversion runs in a thread executor to avoid blocking the async event loop.

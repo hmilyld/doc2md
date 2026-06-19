@@ -1,0 +1,16 @@
+[project]
+name = "doc2md"
+version = "1.0.0"
+description = "DOC2MD — a free online document-to-Markdown converter"
+requires-python = ">=3.10"
+dependencies = [
+    "fastapi==0.115.12",
+    "uvicorn[standard]==0.34.2",
+    "markitdown[pdf,docx,xlsx,xls,pptx]==0.1.6",
+    "python-multipart==0.0.20",
+    "pymupdf>=1.24.0",
+]
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
